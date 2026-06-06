@@ -1,6 +1,7 @@
-// LENIS SMOOTH SCROLL
+// LENIS SMOOTH SCROLL (Codrops feel)
 const lenis = new Lenis({
-  duration: 1.2,
+  duration: 1.4,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
   smooth: true,
 });
 
@@ -27,4 +28,13 @@ gsap.utils.toArray(".section").forEach((section) => {
       },
     }
   );
+});
+
+// FADE-IN ON SCROLL
+gsap.utils.toArray(".section").forEach((section) => {
+  ScrollTrigger.create({
+    trigger: section,
+    start: "top 80%",
+    onEnter: () => section.classList.add("visible"),
+  });
 });
